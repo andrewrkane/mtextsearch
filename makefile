@@ -10,7 +10,7 @@ minvert.exe msearch.exe: src/mtokenizer.hpp
 
 mtokenize.exe: src/porterstemmer.hpp
 
-%.exe: src/%.cpp
+%.exe: src/%.cpp src/*.hpp
 	g++ -O3 -o $@ $<
 
 test_%.exe: testsrc/test_%.cpp src/*.hpp

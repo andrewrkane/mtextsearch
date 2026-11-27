@@ -34,7 +34,7 @@ READMORE:
     //find DOC & DOCNO & DOCHDR
     for (;s<e && isspace(d[s]); s++) {} //skip whitespace
     char* sdoc=strstr(d+s,"<DOC>"); if (sdoc==NULL) goto READMORE;
-    char* edoc=strstr(sdoc+5,"</DOC>"); if (edoc==NULL) goto READMORE;
+    char* edoc=strstr(sdoc+5,"</DOC>"); if (edoc==NULL||edoc+6>=d+e) goto READMORE; // catch </DOC> at end of chunk drop newline after
     char* sdocno=strstr(sdoc+5,"<DOCNO>"); if (sdocno==NULL||sdocno>=edoc) {std::cerr<<"ERROR: DOCNO missing"<<std::endl; exit(-1);}
     char* edocno=strstr(sdocno+7,"</DOCNO>"); if (edocno==NULL||sdocno>=edoc) {std::cerr<<"ERROR: /DOCNO missing"<<std::endl; exit(-1);}
     char* sdochdr=strstr(edocno+8,"<DOCHDR>");
