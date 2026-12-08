@@ -164,7 +164,7 @@ int main(int argc, char *argv[]) {
 
   // TODO: handle single input document rather than TREC format
   if (tokenize.bQuery) return tokenize.processQueryList();
-  else doTREC(std::cin,"stdin",tokenize);
+  else doTREC(stdin,"stdin",tokenize);
 
   return 1;
 }

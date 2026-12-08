@@ -140,7 +140,7 @@ static void usage() {
 int main(int argc, char *argv[]) {
   MInvert ms; int s=1;
   if (s<argc && strstr(argv[s],"-p")==argv[s]) { ms.setPacify(std::stoi(argv[s]+2)); s++; }
-  if (argc-s==0) { doTREC(std::cin,"stdin",ms); } else if (argc-s>0) { for (;s<argc;s++) { std::ifstream in(argv[s]); if (!in) usage(); doTREC(in,argv[s],ms); } } else usage(); // input
+  if (argc-s==0) { doTREC(stdin,"stdin",ms); } else if (argc-s>0) { for (;s<argc;s++) { std::FILE* in=std::fopen(argv[s],"r"); if (!in) usage(); doTREC(in,argv[s],ms); std::fclose(in); } } else usage(); // input
   ms.output(std::cout); // output
   return 0;
 }

@@ -80,6 +80,6 @@ static void usage() {
 int main(int argc, char *argv[]) {
   MStripCB cb; int s=1;
   setupPR();
-  if (argc-s==0) { doTREC(std::cin,"stdin",cb); } else if (argc-s>0) { for (;s<argc;s++) { std::ifstream in(argv[s]); if (!in) usage(); doTREC(in,argv[s],cb); } } else usage(); // input
+  if (argc-s==0) { doTREC(stdin,"stdin",cb); } else if (argc-s>0) { for (;s<argc;s++) { std::FILE* in=std::fopen(argv[s],"r"); if (!in) usage(); doTREC(in,argv[s],cb); std::fclose(in); } } else usage(); // input
   return 0;
 }
