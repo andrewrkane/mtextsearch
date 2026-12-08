@@ -82,7 +82,7 @@ class Dictionary : protected std::map<cchar*, PostingsList, charcmp> { protected
 };
 
 class MInvert : public MTREC { protected:
-  std::vector<std::string> docnames; std::vector<int> docsizes; uint64_t totalpostings; int empty, pacify;
+  std::vector<std::string> docnames; std::vector<int> docsizes; uint64_t totalpostings; int pacify;
   MTokenizer tokenizer; Dictionary dict;
 
   void doIndex(int docid, /*in*/MTokenizer::TokenList& tokens) {
@@ -106,7 +106,6 @@ class MInvert : public MTREC { protected:
     // split into tokens
     tokens.clear(); tokenizer.process(data,size,tokens);
     int totalWeight=0; for (int i=0;i<tokens.size();i++) { totalWeight+=tokens.weight(i); }
-    if (totalWeight<=0) { empty++; return; } // drop empty
     //if (totalWeight!=tokens.size()) std::cerr<<"totalWeight="<<totalWeight<<"\t"<<"tokens.size()="<<tokens.size()<<std::endl;
     // setup document metadata
     int docid=docnames.size(); docnames.push_back(docname);
@@ -122,7 +121,7 @@ class MInvert : public MTREC { protected:
   }
 
 public:
-  MInvert() { totalpostings=0L; empty=0; pacify=50000; sp=std::chrono::high_resolution_clock::now(); }
+  MInvert() { totalpostings=0L; pacify=200000; sp=std::chrono::high_resolution_clock::now(); }
   void setPacify(int p) { pacify=std::max(1,p); }
 
   void output(std::ostream& out) {
